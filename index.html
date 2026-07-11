@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; font-family: 'Schibsted Grotesk', sans-serif; background: #E9E3D9; }
+  .mono { font-family: 'Space Mono', monospace; }
+  .btn { cursor: pointer; user-select: none; }
+  .btn:active { transform: scale(0.97); }
+</style>
+</helmet>
+
+<div style="width:100%;min-height:100dvh;display:flex;justify-content:center;background:#E9E3D9;">
+<div style="width:100%;max-width:480px;min-height:100dvh;background:#FFFFFF;display:flex;flex-direction:column;color:#1C1815;position:relative;">
+
+  <!-- status bar (fake) -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 22px 4px;">
+    <span class="mono" style="font-size:13px;font-weight:700;">9:41</span>
+    <div style="display:flex;align-items:center;gap:5px;">
+      <div style="width:16px;height:10px;border:1.4px solid #1C1815;border-radius:2px;position:relative;"><div style="position:absolute;inset:1.5px;background:#1C1815;border-radius:1px;"></div></div>
+    </div>
+  </div>
+
+  <!-- brand header -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px 12px;">
+    <div style="width:22px;height:22px;border-radius:7px;background:#FF6B35;display:flex;align-items:center;justify-content:center;"><div style="width:11px;height:8px;border:1.6px solid #fff;border-radius:2px;"></div></div>
+    <span style="font-size:15px;font-weight:700;letter-spacing:-0.01em;">Smart Tray</span>
+  </div>
+
+  <!-- progress bar (hidden on reposo / states) -->
+  <sc-if value="{{ showProgress }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:0 22px 10px;">
+      <div style="display:flex;gap:5px;">
+        <div style="flex:1;height:4px;border-radius:3px;background:{{ step1Color }};"></div>
+        <div style="flex:1;height:4px;border-radius:3px;background:{{ step2Color }};"></div>
+        <div style="flex:1;height:4px;border-radius:3px;background:{{ step3Color }};"></div>
+        <div style="flex:1;height:4px;border-radius:3px;background:{{ step4Color }};"></div>
+        <div style="flex:1;height:4px;border-radius:3px;background:{{ step5Color }};"></div>
+      </div>
+      <div class="mono" style="margin-top:8px;font-size:10px;letter-spacing:.04em;color:#9B9389;">{{ stepLabel }}</div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 01 REPOSO ============ -->
+  <sc-if value="{{ isReposo }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="01 Reposo" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 26px 30px;text-align:center;" onClick="{{ goDeteccion }}" class="btn">
+      <div style="position:relative;width:100%;max-width:260px;aspect-ratio:230/170;border:2.5px dashed #FFB597;border-radius:22px;background:#FFF7F2;display:flex;align-items:center;justify-content:center;">
+        <div style="position:absolute;inset:18px;display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px;opacity:.6;">
+          <div style="grid-row:1 / span 2;border:2px solid #FFCBB1;border-radius:50%;"></div>
+          <div style="border:2px solid #FFCBB1;border-radius:12px;"></div>
+          <div style="border:2px solid #FFCBB1;border-radius:10px;"></div>
+        </div>
+        <span class="mono" style="font-size:10px;color:#E08A5F;letter-spacing:.06em;">ÁREA DE BANDEJA</span>
+      </div>
+      <h2 style="margin:26px 0 0;font-size:28px;font-weight:800;letter-spacing:-0.02em;line-height:1.06;">Coloca tu<br>bandeja</h2>
+      <p style="margin:12px 0 0;font-size:14px;color:#8C857C;line-height:1.4;max-width:320px;">Colócala dentro del área marcada y la estación hará el resto automáticamente.</p>
+      <p class="mono" style="margin-top:22px;font-size:11px;color:#C4BCAF;letter-spacing:.04em;">TOCA LA PANTALLA PARA SIMULAR →</p>
+    </div>
+  </sc-if>
+
+  <!-- ============ 02 DETECCIÓN ============ -->
+  <sc-if value="{{ isDeteccion }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="02 Deteccion" style="flex:1;display:flex;flex-direction:column;padding:6px 22px 20px;">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:0;">Analizando tu bandeja</h2>
+      <p style="margin:6px 0 12px;font-size:13px;color:#8C857C;">Visión por computadora + peso</p>
+      <div style="position:relative;flex:1;min-height:220px;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(45deg,#F2ECE4 0 14px,#EBE3D9 14px 28px);border:1px solid #E7DFD4;">
+        <div class="mono" style="position:absolute;top:10px;left:10px;font-size:9px;color:#A99E90;background:rgba(255,255,255,.75);padding:4px 7px;border-radius:5px;">CÁMARA CENITAL</div>
+        <div style="position:absolute;left:6%;top:14%;width:46%;height:44%;border:2px solid #2F9E6A;border-radius:10px;"><span style="position:absolute;top:-11px;left:8px;background:#2F9E6A;color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:5px;white-space:nowrap;">Plato</span></div>
+        <div style="position:absolute;left:56%;top:12%;width:36%;height:30%;border:2px solid #2F9E6A;border-radius:10px;"><span style="position:absolute;top:-11px;left:8px;background:#2F9E6A;color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:5px;white-space:nowrap;">Ensalada</span></div>
+        <div style="position:absolute;left:60%;top:50%;width:30%;height:34%;border:2px solid #2F9E6A;border-radius:10px;"><span style="position:absolute;top:-11px;left:8px;background:#2F9E6A;color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:5px;white-space:nowrap;">Bebida</span></div>
+        <div style="position:absolute;left:9%;top:64%;width:35%;height:26%;border:2.5px solid #FF6B35;border-radius:10px;background:rgba(255,107,53,.1);"><span style="position:absolute;top:-11px;left:8px;background:#FF6B35;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;">Postre · +ADIC</span></div>
+      </div>
+      <div class="mono" style="margin-top:10px;display:flex;justify-content:space-between;font-size:10px;color:#8C857C;"><span>4 ÍTEMS</span><span style="color:#FF6B35;font-weight:700;">+1 ADIC.</span><span>97%</span></div>
+      <div class="btn" style="margin-top:16px;background:#FF6B35;color:#fff;border-radius:13px;padding:14px;text-align:center;font-size:15px;font-weight:700;" onClick="{{ goMonto }}">Continuar</div>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <div class="btn" style="flex:1;border:1.5px solid #F3E0BE;color:#B07B22;border-radius:11px;padding:10px;text-align:center;font-size:12px;font-weight:600;" onClick="{{ goObjeto }}">Simular: objeto</div>
+        <div class="btn" style="flex:1;border:1.5px solid #F4D2C9;color:#C2492F;border-radius:11px;padding:10px;text-align:center;font-size:12px;font-weight:600;" onClick="{{ goError }}">Simular: error</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 03 MONTO ============ -->
+  <sc-if value="{{ isMonto }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="03 Monto" style="flex:1;display:flex;flex-direction:column;padding:6px 22px 4px;">
+      <h2 style="font-size:23px;font-weight:800;letter-spacing:-0.02em;margin:0 0 10px;">Tu cuenta</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:#FAF7F3;border:1px solid #EFE8DF;border-radius:14px;padding:12px 15px;">
+        <div><div class="mono" style="font-size:9px;color:#9B9389;letter-spacing:.05em;">PESO TOTAL</div><div class="mono" style="font-size:19px;font-weight:700;margin-top:2px;">0.620 kg</div></div>
+        <div style="display:flex;align-items:center;gap:6px;"><div style="width:7px;height:7px;border-radius:50%;background:#2F9E6A;"></div><span class="mono" style="font-size:9px;color:#2F9E6A;">ACTIVO</span></div>
+      </div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F0EAE2;"><div><div style="font-size:14px;font-weight:600;">Plato principal</div><div class="mono" style="font-size:10px;color:#9B9389;">340 g</div></div><div style="font-size:14px;font-weight:700;">S/ 9.00</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F0EAE2;"><div><div style="font-size:14px;font-weight:600;">Ensalada</div><div class="mono" style="font-size:10px;color:#9B9389;">120 g</div></div><div style="font-size:14px;font-weight:700;">S/ 3.50</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F0EAE2;"><div><div style="font-size:14px;font-weight:600;">Bebida</div><div class="mono" style="font-size:10px;color:#9B9389;">350 ml</div></div><div style="font-size:14px;font-weight:700;">S/ 2.50</div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F0EAE2;"><div><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:14px;font-weight:600;">Postre</span><span style="background:#FFE9DF;color:#FF6B35;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;">ADIC.</span></div><div class="mono" style="font-size:10px;color:#9B9389;">80 g</div></div><div style="font-size:14px;font-weight:700;">S/ 4.00</div></div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:2px solid #1C1815;display:flex;align-items:flex-end;justify-content:space-between;"><span style="font-size:14px;font-weight:600;">Total</span><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em;">S/ 19.00</span></div>
+      <div class="btn" style="margin-top:16px;background:#FF6B35;color:#fff;border-radius:13px;padding:14px;text-align:center;font-size:15px;font-weight:700;" onClick="{{ goQR }}">Continuar al pago</div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 04 QR ============ -->
+  <sc-if value="{{ isQR }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="04 QR" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 22px 20px;">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-0.02em;margin:0;">Escanea para pagar</h2>
+      <p style="margin:6px 0 0;font-size:13px;color:#8C857C;">Apunta tu app de pagos</p>
+      <div style="margin-top:14px;background:#fff;border:1px solid #EFE8DF;border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.06);">{{ qr }}</div>
+      <div style="margin-top:8px;font-size:13px;color:#8C857C;">Total a pagar</div>
+      <div style="font-size:32px;font-weight:800;letter-spacing:-0.02em;">S/ 19.00</div>
+      <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;">
+        <span style="border:1px solid #E7DFD4;padding:6px 11px;border-radius:9px;font-size:11px;font-weight:600;color:#6B635A;">Yape</span>
+        <span style="border:1px solid #E7DFD4;padding:6px 11px;border-radius:9px;font-size:11px;font-weight:600;color:#6B635A;">Plin</span>
+        <span style="border:1px solid #E7DFD4;padding:6px 11px;border-radius:9px;font-size:11px;font-weight:600;color:#6B635A;">Banca móvil</span>
+      </div>
+      <div class="btn" style="margin-top:auto;width:100%;display:flex;align-items:center;gap:8px;background:#FAF7F3;border:1px solid #EFE8DF;border-radius:11px;padding:13px 14px;" onClick="{{ goConfirmado }}">
+        <div style="width:8px;height:8px;border-radius:50%;background:#FF6B35;"></div>
+        <span class="mono" style="font-size:11px;color:#6B635A;">ESPERANDO CONFIRMACIÓN…</span>
+        <span class="mono" style="margin-left:auto;font-size:11px;color:#9B9389;">Toca para simular pago</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 05 CONFIRMADO ============ -->
+  <sc-if value="{{ isConfirmado }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="05 Confirmado" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 26px 30px;text-align:center;" onClick="{{ goFeedback }}" class="btn">
+      <div style="width:110px;height:110px;border-radius:50%;background:#E4F4EC;display:flex;align-items:center;justify-content:center;"><div style="width:78px;height:78px;border-radius:50%;background:#2F9E6A;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:50px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(45deg);margin-top:-8px;"></div></div></div>
+      <h2 style="margin:26px 0 0;font-size:32px;font-weight:800;letter-spacing:-0.02em;">¡Pago confirmado!</h2>
+      <p style="margin:10px 0 0;font-size:16px;color:#8C857C;">S/ 19.00 pagado correctamente</p>
+      <div style="margin-top:22px;width:100%;max-width:320px;background:#FAF7F3;border:1px solid #EFE8DF;border-radius:16px;padding:6px 20px;text-align:left;">
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F0EAE2;"><span style="font-size:13px;color:#8C857C;">Operación</span><span class="mono" style="font-size:12px;font-weight:700;">SMT-0481</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F0EAE2;"><span style="font-size:13px;color:#8C857C;">Método</span><span class="mono" style="font-size:12px;font-weight:700;">YAPE</span></div>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;"><span style="font-size:13px;color:#8C857C;">Hora</span><span class="mono" style="font-size:12px;font-weight:700;">12:48:31</span></div>
+      </div>
+      <p class="mono" style="margin-top:20px;font-size:11px;color:#9B9389;letter-spacing:.04em;">TOCA PARA VER TU RESUMEN →</p>
+    </div>
+  </sc-if>
+
+  <!-- ============ 06 FEEDBACK ============ -->
+  <sc-if value="{{ isFeedback }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="06 Feedback" style="flex:1;display:flex;flex-direction:column;padding:6px 22px 20px;">
+      <h2 style="font-size:24px;font-weight:800;letter-spacing:-0.02em;margin:0;">Tu comida de hoy</h2>
+      <p style="margin:6px 0 14px;font-size:13px;color:#8C857C;">Resumen estimado de tu bandeja</p>
+      <div style="display:flex;gap:10px;">
+        <div style="flex:1;background:#FAF7F3;border:1px solid #EFE8DF;border-radius:16px;padding:16px;"><div class="mono" style="font-size:9px;color:#9B9389;letter-spacing:.05em;">ENERGÍA</div><div style="font-size:34px;font-weight:800;line-height:1;margin-top:8px;">615</div><div style="font-size:13px;color:#8C857C;font-weight:600;margin-top:2px;">kcal</div><div style="margin-top:6px;font-size:10px;color:#9B9389;">de ~700 recom.</div></div>
+        <div style="flex:1;background:#FAF7F3;border:1px solid #EFE8DF;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;"><div class="mono" style="align-self:flex-start;font-size:9px;color:#9B9389;letter-spacing:.05em;">SCORE</div><div style="margin-top:8px;width:80px;height:80px;border-radius:50%;background:conic-gradient(#2F9E6A 0 82%,#E4F4EC 82% 100%);display:flex;align-items:center;justify-content:center;"><div style="width:58px;height:58px;border-radius:50%;background:#FAF7F3;display:flex;flex-direction:column;align-items:center;justify-content:center;"><span style="font-size:21px;font-weight:800;line-height:1;">82</span></div></div><div style="margin-top:8px;color:#2F9E6A;font-weight:700;font-size:12px;">Saludable</div></div>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:7px;">
+        <span style="background:#E4F4EC;color:#2F9E6A;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:600;">Buena fuente de proteína</span>
+        <span style="background:#E4F4EC;color:#2F9E6A;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:600;">Bajo en azúcar</span>
+        <span style="background:#F2ECE4;color:#6B635A;padding:7px 12px;border-radius:9px;font-size:11px;font-weight:600;">Porción equilibrada</span>
+      </div>
+      <div style="margin-top:16px;background:#FFF7F2;border:1px solid #FFE0CF;border-radius:16px;padding:18px;text-align:center;">
+        <div style="font-size:19px;font-weight:700;">¡Buen provecho!</div>
+        <div style="margin-top:4px;font-size:13px;color:#8C857C;">Retira tu bandeja para terminar</div>
+      </div>
+      <div class="btn" style="margin-top:14px;border:1.5px solid #E7DFD4;color:#6B635A;border-radius:13px;padding:13px;text-align:center;font-size:13px;font-weight:600;" onClick="{{ goReposo }}">Reiniciar flujo</div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 07 OBJETO ESTORBA ============ -->
+  <sc-if value="{{ isObjeto }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="07 Objeto" style="flex:1;display:flex;flex-direction:column;">
+      <div style="background:#FCF0DD;border-bottom:1px solid #F3E0BE;padding:9px 22px;display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:50%;background:#E8A13C;"></div><span class="mono" style="font-size:11px;color:#B07B22;letter-spacing:.04em;">ATENCIÓN · ÁREA OBSTRUIDA</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;padding:18px 22px 20px;">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:14px;background:#FCF0DD;color:#E8A13C;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">!</div><h2 style="font-size:21px;font-weight:800;letter-spacing:-0.02em;margin:0;line-height:1.1;">Retira el objeto<br>del área</h2></div>
+        <p style="margin:12px 0 14px;font-size:14px;color:#8C857C;line-height:1.4;">Detectamos algo que no es parte de tu comida sobre la bandeja.</p>
+        <div style="position:relative;flex:1;min-height:180px;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(45deg,#F2ECE4 0 14px,#EBE3D9 14px 28px);border:1px solid #E7DFD4;">
+          <div class="mono" style="position:absolute;top:10px;left:10px;font-size:9px;color:#A99E90;background:rgba(255,255,255,.75);padding:4px 7px;border-radius:5px;">CÁMARA CENITAL</div>
+          <div style="position:absolute;left:30%;top:34%;width:36%;height:30%;border:2.5px solid #E8A13C;border-radius:10px;background:rgba(232,161,60,.14);"><span style="position:absolute;top:-11px;left:8px;background:#E8A13C;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;">Objeto no reconocido</span><div style="position:absolute;inset:24%;background:#C9BEB0;border-radius:6px;"></div></div>
+        </div>
+        <div class="btn" style="margin-top:14px;background:#FF6B35;color:#fff;border-radius:13px;padding:14px;text-align:center;font-size:15px;font-weight:700;" onClick="{{ goDeteccion }}">Simular: objeto retirado</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ 08 ERROR ============ -->
+  <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="08 Error" style="flex:1;display:flex;flex-direction:column;padding:6px 22px 20px;">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+        <div style="width:96px;height:96px;border-radius:50%;background:#FBE7E2;display:flex;align-items:center;justify-content:center;"><div style="width:70px;height:70px;border-radius:50%;background:#E0452B;display:flex;align-items:center;justify-content:center;color:#fff;font-size:42px;font-weight:700;line-height:1;">×</div></div>
+        <h2 style="margin:22px 0 0;font-size:26px;font-weight:800;letter-spacing:-0.02em;">Algo salió mal</h2>
+        <p style="margin:10px 0 0;font-size:14px;color:#8C857C;line-height:1.4;max-width:300px;">No pudimos completar la lectura de tu bandeja. Intenta de nuevo o pide ayuda al personal.</p>
+        <div class="mono" style="margin-top:16px;font-size:11px;color:#C2492F;background:#FBE7E2;border:1px solid #F4D2C9;border-radius:10px;padding:9px 14px;">ERR 0x42 · SENSOR SIN RESPUESTA</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <div class="btn" style="flex:1;background:#FF6B35;color:#fff;border-radius:13px;padding:14px;text-align:center;font-size:14px;font-weight:700;" onClick="{{ goReposo }}">Reintentar</div>
+        <div class="btn" style="flex:1;background:#fff;color:#1C1815;border:1.5px solid #E7DFD4;border-radius:13px;padding:14px;text-align:center;font-size:14px;font-weight:700;" onClick="{{ goReposo }}">Llamar a personal</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="height:calc(env(safe-area-inset-bottom,0px) + 8px);"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SCREENS = ['reposo','deteccion','monto','qr','confirmado','feedback','objeto','error'];
+const STEP_LABELS = {
+  deteccion: 'PASO 2 DE 5 · DETECCIÓN',
+  monto: 'PASO 3 DE 5 · MONTO',
+  qr: 'PASO 4 DE 5 · PAGO',
+};
+
+class Component extends DCLogic {
+  state = { screen: 'reposo' };
+
+  go(screen) {
+    return () => this.setState({ screen });
+  }
+
+  buildQR() {
+    const N = 25, cell = 6.2;
+    const inBox = (r, c, r0, c0) => r >= r0 && r < r0 + 7 && c >= c0 && c < c0 + 7;
+    const ring = (r, c, r0, c0) => {
+      if (!inBox(r, c, r0, c0)) return null;
+      const er = r - r0, ec = c - c0;
+      if (er === 0 || er === 6 || ec === 0 || ec === 6) return true;
+      if (er >= 2 && er <= 4 && ec >= 2 && ec <= 4) return true;
+      return false;
+    };
+    let seed = 12345;
+    const rand = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 16) & 1; };
+    const cells = [];
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        let v = ring(r, c, 0, 0);
+        if (v === null) v = ring(r, c, 0, N - 7);
+        if (v === null) v = ring(r, c, N - 7, 0);
+        let on;
+        if (v !== null) {
+          on = v;
+        } else {
+          const nearFinder = (r < 8 && c < 8) || (r < 8 && c >= N - 8) || (r >= N - 8 && c < 8);
+          on = nearFinder ? false : !!rand();
+        }
+        cells.push(React.createElement('div', { key: r + '-' + c, style: { background: on ? '#1C1815' : 'transparent' } }));
+      }
+    }
+    return React.createElement('div', {
+      style: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(' + N + ',' + cell + 'px)',
+        gridTemplateRows: 'repeat(' + N + ',' + cell + 'px)',
+        background: '#fff'
+      }
+    }, cells);
+  }
+
+  renderVals() {
+    const s = this.state.screen;
+    const stepIndex = { deteccion: 0, monto: 1, qr: 2 }[s];
+    const colors = [0, 1, 2].map(i => (stepIndex !== undefined && i <= stepIndex) ? '#FF6B35' : '#ECE6DE');
+
+    return {
+      isReposo: s === 'reposo',
+      isDeteccion: s === 'deteccion',
+      isMonto: s === 'monto',
+      isQR: s === 'qr',
+      isConfirmado: s === 'confirmado',
+      isFeedback: s === 'feedback',
+      isObjeto: s === 'objeto',
+      isError: s === 'error',
+      showProgress: ['deteccion', 'monto', 'qr'].includes(s),
+      step1Color: colors[0] || '#ECE6DE',
+      step2Color: colors[1] || '#ECE6DE',
+      step3Color: colors[2] || '#ECE6DE',
+      step4Color: '#ECE6DE',
+      step5Color: '#ECE6DE',
+      stepLabel: STEP_LABELS[s] || '',
+      qr: this.buildQR(),
+      goDeteccion: this.go('deteccion'),
+      goMonto: this.go('monto'),
+      goQR: this.go('qr'),
+      goConfirmado: this.go('confirmado'),
+      goFeedback: this.go('feedback'),
+      goReposo: this.go('reposo'),
+      goObjeto: this.go('objeto'),
+      goError: this.go('error'),
+    };
+  }
+}
+</script>
+</body>
+</html>
